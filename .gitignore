@@ -13,12 +13,12 @@ dist-ssr
 *.local
 
 # Local runtime database, encryption keys, and environment secrets
-data/
+/data/
 .env
 .env.*
 
 # Local agent skills cache
-.agents/
+/.agents/
 
 # Editor directories and files
 .vscode/*
