@@ -5,7 +5,6 @@ import {
   FileSpreadsheet,
   Loader2,
   Radar,
-  Sparkles,
   Upload,
   X,
   XCircle,
@@ -29,18 +28,7 @@ interface BatchDiscoveryModalProps {
   }) => Promise<DiscoveryResponse | null>;
 }
 
-const SAMPLE_DEMO_CSV = `维护IP,设备名称,账号,密码,SNMP团体字,协议,SSH端口,Telnet端口,SNMP端口,厂商
-10.20.0.1,总机房-核心交换-48口,admin,Admin@123,public,mock,22,23,161,华三
-10.20.1.11,城东汇聚-PTN-24口,admin,Admin@123,public,mock,22,23,161,华为
-10.20.1.12,城西汇聚-PTN-24口,admin,Admin@123,public,mock,22,23,161,华为
-10.20.2.21,北区接入-OTN-6口,admin,Admin@123,public,mock,22,23,161,华为
-10.20.2.22,南区站点-SDH-4口,admin,Admin@123,public,mock,22,23,161,中兴
-10.20.2.23,工业园-WDM-8口,admin,Admin@123,public,mock,22,23,161,烽火`;
-
-const TEMPLATE_CSV = `维护IP,设备名称,账号,密码,SNMP团体字,协议(auto/snmp/ssh/telnet/mock),SSH端口,Telnet端口,SNMP端口,厂商
-10.10.0.1,核心交换-48口,admin,YourPassword,public,auto,22,23,161,华三
-10.10.1.11,东区汇聚-PTN,admin,YourPassword,public,auto,22,23,161,华为
-10.10.2.21,南区接入-OTN,admin,YourPassword,public,auto,22,23,161,华为`;
+const TEMPLATE_CSV = `维护IP,设备名称,账号,密码,SNMP团体字,协议(auto/snmp/ssh/telnet),SSH端口,Telnet端口,SNMP端口,厂商`;
 
 /**
  * 解析 CSV 或从 Excel 直接复制粘贴的 Tab/逗号分隔文本为设备登录清单
@@ -221,19 +209,6 @@ export function BatchDiscoveryModal({
               >
                 <Download className="h-3 w-3" />
                 下载 CSV 模板
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setRawText(SAMPLE_DEMO_CSV);
-                  setTopologyName('自动发现演示拓扑（6台分层）');
-                  setResult(null);
-                }}
-                className="flex h-7 items-center gap-1 rounded border border-blue-200 bg-blue-50 px-2.5 text-[11px] font-medium text-blue-700 hover:bg-blue-100 cursor-pointer"
-              >
-                <Sparkles className="h-3 w-3" />
-                填入 6 台演示清单
               </button>
             </div>
 

@@ -10,7 +10,6 @@ import {
   LayoutGrid,
   Radar,
   RefreshCw,
-  RotateCcw,
   Trash2,
   Upload,
   Zap,
@@ -35,7 +34,7 @@ interface TopBarProps {
   isPolling: boolean;
   animateUpLinks: boolean;
   onSelectTopology: (id: string) => void;
-  onCreateTopology: (mode: 'blank' | 'demo') => void;
+  onCreateTopology: () => void;
   onRenameTopology: (id: string, nextName: string) => void;
   onDuplicateTopology: (id: string) => void;
   onDeleteTopology: (id: string) => void;
@@ -50,7 +49,6 @@ interface TopBarProps {
   onExportCsv: () => void;
   onExportJson: () => void;
   onImportJson: (file: File) => void;
-  onResetDemo: () => void;
   onClearCanvas: () => void;
   onFocusNextFaultyLink: () => void;
 }
@@ -86,7 +84,6 @@ export function TopBar({
   onExportCsv,
   onExportJson,
   onImportJson,
-  onResetDemo,
   onClearCanvas,
   onFocusNextFaultyLink,
 }: TopBarProps) {
@@ -336,15 +333,6 @@ export function TopBar({
             }
           }}
         />
-
-        <button
-          type="button"
-          onClick={onResetDemo}
-          className="flex h-6 w-6 items-center justify-center rounded border border-[#dfddd6] bg-white text-zinc-600 transition-colors hover:border-[#c8c5bc] hover:bg-[#f3f2ed] hover:text-zinc-900 cursor-pointer"
-          title="重置当前拓扑为示例数据"
-        >
-          <RotateCcw className="h-2.5 w-2.5" />
-        </button>
 
         <button
           type="button"

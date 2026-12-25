@@ -9,7 +9,6 @@ import {
   FolderKanban,
   Loader2,
   Pencil,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import type { TopologySummary } from '../services/topologyApi';
@@ -23,7 +22,7 @@ interface TopologySwitcherProps {
   saveState: SaveState;
   backendOnline: boolean;
   onSelect: (id: string) => void;
-  onCreate: (mode: 'blank' | 'demo') => void;
+  onCreate: () => void;
   onRename: (id: string, nextName: string) => void;
   onDuplicate: (id: string) => void;
   onDelete: (id: string) => void;
@@ -244,28 +243,17 @@ export function TopologySwitcher({
             })}
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5 border-t border-[#eceae3] bg-[#faf9f6] p-2">
+          <div className="border-t border-[#eceae3] bg-[#faf9f6] p-2">
             <button
               type="button"
               onClick={() => {
-                onCreate('blank');
+                onCreate();
                 setOpen(false);
               }}
-              className="flex h-8 items-center justify-center gap-1.5 rounded-md border border-[#d4d2ca] bg-white text-xs font-medium text-zinc-800 transition-colors hover:bg-[#f3f2ed] cursor-pointer"
+              className="flex h-8 w-full items-center justify-center gap-1.5 rounded-md bg-zinc-900 text-xs font-medium text-white transition-colors hover:bg-zinc-800 cursor-pointer"
             >
-              <FilePlus2 className="h-3.5 w-3.5 text-zinc-600" />
+              <FilePlus2 className="h-3.5 w-3.5" />
               新建空白拓扑
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onCreate('demo');
-                setOpen(false);
-              }}
-              className="flex h-8 items-center justify-center gap-1.5 rounded-md bg-zinc-900 text-xs font-medium text-white transition-colors hover:bg-zinc-800 cursor-pointer"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              新建示例拓扑
             </button>
           </div>
         </div>

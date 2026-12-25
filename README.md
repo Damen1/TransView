@@ -83,7 +83,7 @@ transmodel/
 │   ├── utils/
 │   │   ├── autoLayout.ts           # 端口朝向感知分层自动布局与总线车道分配
 │   │   └── exportUtils.ts          # 高清 PNG / SVG / CSV 台账导出
-│   └── data/templates.ts           # 设备模板与示例拓扑
+│   └── data/templates.ts           # 左侧设备库模板定义
 └── server/
     ├── index.mjs                   # REST API + SQLite 持久化 + WebSocket 服务
     ├── crypto.mjs                  # AES-256-GCM 凭据加密模块

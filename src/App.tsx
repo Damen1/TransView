@@ -38,7 +38,6 @@ import {
   type StatusFilterValue,
 } from './context/TopologyContext';
 import {
-  createDemoTopology,
   createPortsForTemplate,
   type DeviceTemplate,
 } from './data/templates';
@@ -109,9 +108,9 @@ function loadLocalFallback(): { nodes: DeviceNode[]; edges: LinkEdge[] } {
       }
     }
   } catch {
-    // Fallback to demo topology
+    // Fallback to empty canvas
   }
-  return createDemoTopology();
+  return { nodes: [], edges: [] };
 }
 
 function TopologyWorkspace() {
@@ -223,12 +222,11 @@ function TopologyWorkspace() {
         setPollingSettings(settings);
 
         if (list.length === 0) {
-          const demo = createDemoTopology();
           const created = await topologyApi.create({
-            name: '城域核心传输拓扑（示例）',
-            description: '含 4口 SDH / 6口 OTN / 24口 PTN / 48口核心交换机',
-            nodes: demo.nodes,
-            edges: demo.edges,
+            name: '默认拓扑',
+            description: '',
+            nodes: [],
+            edges: [],
           });
           if (cancelled) return;
           skipNextAutoSaveRef.current = true;
@@ -471,25 +469,18 @@ function TopologyWorkspace() {
   );
 
   const handleCreateTopology = useCallback(
-    async (mode: 'blank' | 'demo') => {
+    async () => {
       if (!backendOnline) {
         pushToast('后端服务未连接，请先运行 npm run server', 'warning');
         return;
       }
       await flushActiveTopology();
       try {
-        const payload =
-          mode === 'demo'
-            ? {
-                name: `传输拓扑示例 ${topologies.length + 1}`,
-                ...createDemoTopology(),
-              }
-            : {
-                name: `新建拓扑 ${topologies.length + 1}`,
-                nodes: [],
-                edges: [],
-              };
-        const created = await topologyApi.create(payload);
+        const created = await topologyApi.create({
+          name: `新建拓扑 ${topologies.length + 1}`,
+          nodes: [],
+          edges: [],
+        });
         skipNextAutoSaveRef.current = true;
         setTopologies((prev) => [
           {
@@ -1465,19 +1456,6 @@ function TopologyWorkspace() {
     [fitView, pushToast, setEdges, setNodes]
   );
 
-  const handleResetDemo = useCallback(() => {
-    const demo = createDemoTopology();
-    setNodes(demo.nodes);
-    setEdges(demo.edges);
-    setSelectedNodeId(null);
-    setConfiguringDeviceId(null);
-    setSelectedEdgeId(null);
-    setSelectedPortId(null);
-    setStatusFilter('all');
-    setTimeout(() => fitView({ padding: 0.16, duration: 400 }), 60);
-    pushToast('已重置当前拓扑为示例数据', 'info');
-  }, [fitView, pushToast, setEdges, setNodes]);
-
   const handleClearCanvas = useCallback(() => {
     if (nodes.length === 0 && edges.length === 0) return;
     setNodes([]);
@@ -1563,7 +1541,6 @@ function TopologyWorkspace() {
         onExportCsv={handleExportCsv}
         onExportJson={handleExportJson}
         onImportJson={handleImportJson}
-        onResetDemo={handleResetDemo}
         onClearCanvas={handleClearCanvas}
         onFocusNextFaultyLink={handleFocusNextFaultyLink}
       />
