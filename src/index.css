@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --ground-canvas: #f3f2ed;
+  --ground-grid: #dddad1;
+  --surface-paper: #faf9f6;
+  --surface-card: #ffffff;
+  --surface-recessed: #eeede7;
+  --chassis-dark: #1b1d20;
+  --chassis-mid: #25282c;
+  --chassis-bay: #131518;
+  --border-hairline: #dfddd6;
+  --border-strong: #c8c5bc;
+  --ink-primary: #18181b;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+  --signal-up: #15803d;
+  --signal-down: #dc2626;
+  --signal-admin: #b45309;
+  --signal-unknown: #94a3b8;
+  --focus-accent: #1d4ed8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--ground-canvas);
+    color: var(--ink-primary);
+    font-family: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC",
+      "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tech {
+  font-family: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision directional shadow — consistent top-down light source */
+.hardware-shadow {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 1px 2px rgba(24, 24, 27, 0.08),
+    0 8px 20px -6px rgba(24, 24, 27, 0.14);
+}
+
+.hardware-shadow-selected {
+  box-shadow:
+    0 0 0 2px #18181b,
+    0 2px 4px rgba(24, 24, 27, 0.12),
+    0 14px 28px -8px rgba(24, 24, 27, 0.22);
+}
+
+.popover-shadow {
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.06),
+    0 16px 36px -8px rgba(24, 24, 27, 0.18);
+}
+
+/* 参考图同款：深石墨阳极氧化 1U 金属机身 + 银钢屏蔽框端口组 */
+.chassis-switch2d {
+  background: linear-gradient(180deg, #2d343f 0%, #20262f 48%, #181d25 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 2px 6px rgba(11, 15, 25, 0.22),
+    0 10px 22px -8px rgba(11, 15, 25, 0.32);
+}
+
+.chassis-switch2d-selected {
+  background: linear-gradient(180deg, #2d343f 0%, #20262f 48%, #181d25 100%);
+  box-shadow:
+    0 0 0 1.5px #0ea5e9,
+    0 0 0 4px rgba(14, 165, 233, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 24px -6px rgba(11, 15, 25, 0.36);
+}
+
+/* 银钢屏蔽端口组外框：区分电口组（暖银框）与光口组（冷冰蓝框） */
+.switch-shield-bank {
+  background: linear-gradient(180deg, #161c25 0%, #0f141b 100%);
+  border: 1px solid #8a95a5;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.switch-shield-bank-optical {
+  background: linear-gradient(180deg, #111c2b 0%, #0b121d 100%);
+  border: 1px solid rgba(56, 189, 248, 0.52);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.78),
+    0 1px 0 rgba(125, 211, 252, 0.14);
+}
+
+/* 基站 BBU：深钛灰 1U 双槽水平插框（配合顶部标志性通信红条与银色拉手条） */
+.chassis-bbu2d {
+  background: linear-gradient(180deg, #2b3038 0%, #1d2229 52%, #15191f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    0 2px 6px rgba(15, 23, 42, 0.24),
+    0 10px 22px -8px rgba(15, 23, 42, 0.34);
+}
+
+.chassis-bbu2d-selected {
+  background: linear-gradient(180deg, #2b3038 0%, #1d2229 52%, #15191f 100%);
+  box-shadow:
+    0 0 0 1.5px #ef4444,
+    0 0 0 4px rgba(239, 68, 68, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 24px -6px rgba(15, 23, 42, 0.36);
+}
+
+/* 服务器：2U 银白拉丝铝合金机架式机身（与深色交换机/红条基站形成鲜明视觉区分） */
+.chassis-server2d {
+  background: linear-gradient(180deg, #e5e9ef 0%, #d2d8e2 48%, #bdc6d3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(71, 85, 105, 0.45),
+    0 2px 6px rgba(15, 23, 42, 0.14),
+    0 10px 22px -8px rgba(15, 23, 42, 0.22);
+}
+
+.chassis-server2d-selected {
+  background: linear-gradient(180deg, #e5e9ef 0%, #d2d8e2 48%, #bdc6d3 100%);
+  box-shadow:
+    0 0 0 1.5px #0284c7,
+    0 0 0 4px rgba(2, 132, 199, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 24px -6px rgba(15, 23, 42, 0.26);
+}
+
+/* Crisp scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d2ca;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a59b;
+}
+
+/* React Flow precision overrides */
+.react-flow__node {
+  cursor: grab;
+}
+.react-flow__node:active {
+  cursor: grabbing;
+}
+
+.react-flow__handle {
+  transition: opacity 0.14s ease;
+}
+
+.react-flow__controls {
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.08) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: var(--surface-paper) !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+  color: var(--ink-primary) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--surface-recessed) !important;
+}
+
+/* Subtle optical light pulse traveling along healthy UP fibers */
+@keyframes link-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.link-flow-animated {
+  stroke-dasharray: 4 32;
+  animation: link-dash-flow 1.8s linear infinite;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .link-flow-animated {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
